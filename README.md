@@ -47,10 +47,12 @@ To start again, stop the server, delete the `data` folder and seed.
 
 Fee percentages and the Business price also appear as text in `public/index.html`. Change both places.
 
-## Go live
+## Go live on Render
 
-1. Copy `.env.example` to `.env`. Set `NODE_ENV=production`, `BASE_URL` and `PAYSTACK_SECRET_KEY`.
-2. In the Paystack dashboard, set the webhook to `https://<your-domain>/api/payments/webhook`.
-3. Host it somewhere with a persistent disk (a `Dockerfile` is included). The database is one SQLite file at `DB_PATH`; back it up. Run a single server process.
-4. Serve it over HTTPS. Set `TRUST_PROXY=1` if it sits behind a proxy.
-5. Create your admin: `npm run create-admin -- <phone> <password> <name>`. Don't seed demo data.
+1. Push this repository to GitHub.
+2. In Render, choose New > Blueprint and pick the repository. It reads `render.yaml`: one paid web service with a 1 GB disk for the database.
+3. Open the service's Shell and create your admin: `node scripts/create-admin.js <phone> <password> <name>`. Don't add demo data.
+4. To turn payments on, add `PAYSTACK_SECRET_KEY` under Environment. In the Paystack dashboard, set the webhook to `https://<your-address>/api/payments/webhook`.
+5. With your own domain, set `BASE_URL` to it, for example `https://example.com`.
+
+The database is one SQLite file on the disk, so run a single instance and keep backups. Any other host with a permanent disk also works; see `.env.example` for the settings.

@@ -19,7 +19,8 @@ export function createApp(db, { production = false, baseUrl = 'http://localhost:
   const gateway = paystackKey ? paystack(paystackKey) : null;
   const canSimulate = !gateway && !production;
   const loginLimit = limiter(10, 15 * 60e3);
-  const signupLimit = limiter(20, 60 * 60e3);
+  // Mobile networks put many phones behind one address, so keep this generous.
+  const signupLimit = limiter(200, 60 * 60e3);
   const postLimit = limiter(60, 60 * 60e3);
 
   app.disable('x-powered-by');

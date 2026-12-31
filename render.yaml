@@ -1,0 +1,21 @@
+# Render Blueprint: one paid web service with a permanent disk for the database.
+services:
+  - type: web
+    name: komawa
+    runtime: docker
+    plan: 0.5c-512mb
+    region: frankfurt # Can't be changed later.
+    healthCheckPath: /api/config
+    disk:
+      name: komawa-data
+      mountPath: /data
+      sizeGB: 1
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DB_PATH
+        value: /data/app.db
+      - key: TRUST_PROXY
+        value: "1"
+      # Add PAYSTACK_SECRET_KEY in the Render dashboard to turn payments on.
+      # Set BASE_URL there too once you connect your own domain.

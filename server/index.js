@@ -6,7 +6,7 @@ const port = Number(env.PORT) || 3000;
 const production = env.NODE_ENV === 'production';
 const db = openDb(env.DB_PATH || 'data/app.db');
 const { app, bookings } = createApp(db, {
-  production, baseUrl: env.BASE_URL || `http://localhost:${port}`, paystackKey: env.PAYSTACK_SECRET_KEY, trustProxy: Number(env.TRUST_PROXY) || 0,
+  production, baseUrl: env.BASE_URL || env.RENDER_EXTERNAL_URL || `http://localhost:${port}`, paystackKey: env.PAYSTACK_SECRET_KEY, trustProxy: Number(env.TRUST_PROXY) || 0,
 });
 
 const sweep = () => {
