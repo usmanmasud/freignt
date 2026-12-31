@@ -1,0 +1,21 @@
+{
+  "name": "komawa",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Marketplace that fills trucks on their return trip across Nigeria",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "start": "node --env-file-if-exists=.env server/index.js",
+    "dev": "node --watch --env-file-if-exists=.env server/index.js",
+    "seed": "node --env-file-if-exists=.env scripts/seed.js",
+    "create-admin": "node --env-file-if-exists=.env scripts/create-admin.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "@fontsource-variable/overpass": "^6.0.2",
+    "express": "^5.3.0"
+  }
+}
